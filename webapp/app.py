@@ -3,6 +3,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse, FileResponse
 from typing import Optional
+from pathlib import Path
 
 from services.data_service import (
     get_kpis,
@@ -45,13 +46,17 @@ from datetime import datetime
 
 app = FastAPI()
 
+BASE_DIR = Path(__file__).resolve().parent
+
 app.mount(
     "/static",
-    StaticFiles(directory="static"),
+    StaticFiles(directory=str(BASE_DIR / "static")),
     name="static"
 )
 
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(
+    directory=str(BASE_DIR / "templates")
+)
 
 # ==================================================
 # OVERVIEW

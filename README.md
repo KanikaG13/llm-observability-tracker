@@ -127,6 +127,42 @@ Generated alert events are stored separately in Parquet format and consumed by t
 | Alert Monitoring | Alert events, severity, and filtering |
 | Simulation Analytics | Model comparison, latency, cost, token distribution, CSV export |
 
+## Dashboard Screenshots
+
+The platform provides interactive dashboards for monitoring LLM usage, token consumption, API costs, latency, user activity, and operational alerts.
+
+### Executive Overview
+
+![Executive Overview](docs/screenshots/overview.png)
+
+### Trace and User Analytics
+
+| Trace Explorer | User Analytics |
+|---|---|
+| ![Trace Explorer](docs/screenshots/traces.png) | ![User Analytics](docs/screenshots/users.png) |
+
+### Model and Cost Analytics
+
+| Model Analytics | Cost Analytics |
+|---|---|
+| ![Model Analytics](docs/screenshots/models.png) | ![Cost Analytics](docs/screenshots/costs.png) |
+
+### Token and Operational Monitoring
+
+| Token Analytics | Alert Monitoring |
+|---|---|
+| ![Token Analytics](docs/screenshots/tokens.png) | ![Alert Monitoring](docs/screenshots/alerts.png) |
+
+| Pipeline Health | User Risk Analysis |
+|---|---|
+| ![Pipeline Health](docs/screenshots/health.png) | ![User Risk](docs/screenshots/user_risk.png) |
+
+### Interactive Simulation
+
+| Alert Simulator | Simulation Analytics |
+|---|---|
+| ![Alert Simulator](docs/screenshots/alert_simulator.png) | ![Simulation Analytics](docs/screenshots/simulation.png) |
+
 ## Project Structure
 
 ```text
@@ -137,6 +173,18 @@ llm-observability-tracker/
 │       └── llm_pipeline_dag.py
 │
 ├── docs/
+│   ├── screenshots/
+│   │   ├── overview.png
+│   │   ├── traces.png
+│   │   ├── users.png
+│   │   ├── models.png
+│   │   ├── costs.png
+│   │   ├── tokens.png
+│   │   ├── alerts.png
+│   │   ├── health.png
+│   │   ├── user_risk.png
+│   │   ├── alert_simulator.png
+│   │   └── simulation.png
 │   ├── bigquery_design.md
 │   ├── project_architecture.md
 │   └── project_structure.md
