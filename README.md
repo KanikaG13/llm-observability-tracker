@@ -186,7 +186,7 @@ Generated datasets under `data/` and generated CSV exports are excluded from Git
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/KanikaG13/llm-observability-tracker.git
 cd llm-observability-tracker
 ```
 
