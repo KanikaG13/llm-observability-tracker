@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Users Analytics</h1>
+
+<div class="chart-card">
+
+    <h2>Top Users</h2>
+
+    <table class="alert-table">
+
+        <tr>
+            <th>User</th>
+            <th>Type</th>
+            <th>Country</th>
+            <th>Requests</th>
+            <th>Cost</th>
+            <th>Tokens</th>
+        </tr>
+
+        {% for row in users %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="chart-card">
+
+    <h2>Cost By User</h2>
+
+    <canvas id="userCostChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+    <h2>Tokens By User</h2>
+
+    <canvas id="userTokenChart"></canvas>
+
+</div>
+
+<script id="user-data" type="application/json">
+{
+    "userCost": {{ user_cost | tojson }},
+    "userTokens": {{ user_tokens | tojson }}
+}
+</script>
+
+<script>
+
+const DATA = JSON.parse(
+    document.getElementById("user-data").textContent
+);
+
+const userCost = DATA.userCost;
+const userTokens = DATA.userTokens;
+
+// Cost By User
+
+new Chart(
+document.getElementById("userCostChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:userCost.map(x => x[0]),
+
+        datasets:[{
+            label:"Cost By User",
+            data:userCost.map(x => x[1])
+        }]
+    }
+}
+);
+
+// Tokens By User
+
+new Chart(
+document.getElementById("userTokenChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:userTokens.map(x => x[0]),
+
+        datasets:[{
+            label:"Tokens By User",
+            data:userTokens.map(x => x[1])
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}

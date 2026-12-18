@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Token Analytics</h1>
+
+<div class="chart-card">
+    <h2>Tokens By Feature</h2>
+    <canvas id="tokenFeatureChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Token Trend</h2>
+    <canvas id="tokenTrendChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Token Breakdown</h2>
+    <canvas id="tokenBreakdownChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Tokens By Model</h2>
+    <canvas id="tokenModelChart"></canvas>
+</div>
+
+<script id="token-data" type="application/json">
+{
+    "tokenFeatures": {{ token_features | tojson }},
+    "tokenTrend": {{ token_trend | tojson }},
+    "tokenBreak": {{ token_break | tojson }},
+    "modelTokens": {{ model_tokens | tojson }}
+}
+</script>
+
+<script>
+
+const TOKEN_DATA = JSON.parse(
+    document.getElementById("token-data").textContent
+);
+
+new Chart(
+document.getElementById("tokenFeatureChart"),
+{
+    type:"bar",
+    data:{
+        labels:TOKEN_DATA.tokenFeatures.map(x => x[0]),
+        datasets:[{
+            label:"Tokens",
+            data:TOKEN_DATA.tokenFeatures.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("tokenTrendChart"),
+{
+    type:"line",
+    data:{
+        labels:TOKEN_DATA.tokenTrend.map(x => x[0]),
+        datasets:[{
+            label:"Token Trend",
+            data:TOKEN_DATA.tokenTrend.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("tokenBreakdownChart"),
+{
+    type:"pie",
+    data:{
+        labels:TOKEN_DATA.tokenBreak.map(x => x[0]),
+        datasets:[{
+            data:TOKEN_DATA.tokenBreak.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("tokenModelChart"),
+{
+    type:"bar",
+    data:{
+        labels:TOKEN_DATA.modelTokens.map(x => x[0]),
+        datasets:[{
+            label:"Tokens By Model",
+            data:TOKEN_DATA.modelTokens.map(x => x[1])
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}

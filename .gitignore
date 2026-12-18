@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated datasets
+data/
+dashboard/csv/
+dashboard/alerts.csv
+
+# Airflow
+.airflow/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Build and runtime files
+spark-warehouse/
+target/
+*.log
+*.tmp
+.DS_Store

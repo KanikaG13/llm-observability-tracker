@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>User Risk Monitoring</h1>
+
+<div class="chart-card">
+
+    <h2>Top Costly Users</h2>
+
+    <canvas id="riskCostChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+    <h2>User Alerts</h2>
+
+    <table class="alert-table">
+
+        <tr>
+            <th>User ID</th>
+            <th>Alert Type</th>
+            <th>Severity</th>
+        </tr>
+
+        {% for row in user_alerts %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="chart-card">
+
+    <h2>User Risk Score</h2>
+
+    <table class="alert-table">
+
+        <tr>
+            <th>User ID</th>
+            <th>Risk Score</th>
+            <th>Level</th>
+        </tr>
+
+        {% for row in risk_scores %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+
+            <td>
+
+                {% if row[1] >= 90 %}
+                    <span class="status red">Critical</span>
+
+                {% elif row[1] >= 70 %}
+                    <span class="status orange">High</span>
+
+                {% else %}
+                    <span class="status green">Normal</span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<script id="risk-data" type="application/json">
+{
+    "costData": {{ cost_data | tojson }}
+}
+</script>
+
+<script>
+
+const RISK_DATA = JSON.parse(
+document.getElementById("risk-data").textContent
+);
+
+new Chart(
+document.getElementById("riskCostChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:RISK_DATA.costData.map(x => x[0]),
+
+        datasets:[{
+            label:"Cost By User",
+            data:RISK_DATA.costData.map(x => x[1])
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}

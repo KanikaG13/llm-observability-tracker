@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="refresh-info">
+    Last Updated:
+    <b>{{ last_refresh }}</b>
+</div>
+
+<h1>LLM Observability Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon blue">
+            📞
+        </div>
+
+        <div>
+            <p>Total Calls</p>
+            <h2>{{ kpis.total_calls }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon green-light">
+            💲
+        </div>
+
+        <div>
+            <p>Total Cost</p>
+            <h2>${{ kpis.total_cost }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon purple-light">
+            ⏱️
+        </div>
+
+        <div>
+            <p>Avg Latency</p>
+            <h2>{{ kpis.avg_latency }}s</h2>
+        </div>
+
+    </div>
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon yellow-light">
+            👥
+        </div>
+
+        <div>
+            <p>Active Users</p>
+            <h2>{{ kpis.active_users }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon red-light">
+            🔔
+        </div>
+
+        <div>
+            <p>Total Alerts</p>
+            <h2>{{ alerts }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card kpi-card">
+
+        <div class="kpi-icon green-light">
+            ✅
+        </div>
+
+        <div>
+            <p>Pipeline Status</p>
+            <div class="status green">
+                {{ health.status }}
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="chart-card">
+    <h2>Cost Trend</h2>
+    <canvas id="costTrendChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Request Volume Trend</h2>
+    <canvas id="requestTrendChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Latency Trend</h2>
+    <canvas id="latencyTrendChart"></canvas>
+</div>
+
+<footer>
+    <p>LLM Observability Platform</p>
+    <p>Built with FastAPI • DuckDB • Parquet • Chart.js</p>
+</footer>
+
+<script id="dashboard-data" type="application/json">
+{
+    "costTrend": {{ cost_trend | tojson }},
+    "requestTrend": {{ request_trend | tojson }},
+    "latencyTrend": {{ latency_trend | tojson }}
+}
+</script>
+
+<script>
+
+const DATA = JSON.parse(
+    document.getElementById("dashboard-data").textContent
+);
+
+const costTrend = DATA.costTrend;
+const requestTrend = DATA.requestTrend;
+const latencyTrend = DATA.latencyTrend;
+
+// Cost Trend
+new Chart(
+document.getElementById("costTrendChart"),
+{
+    type: "line",
+    data: {
+        labels: costTrend.map(x => x[0]),
+        datasets: [{
+            label: "Cost ($)",
+            data: costTrend.map(x => x[1]),
+            fill: false
+        }]
+    }
+}
+);
+
+// Request Volume Trend
+new Chart(
+document.getElementById("requestTrendChart"),
+{
+    type: "line",
+    data: {
+        labels: requestTrend.map(x => x[0]),
+        datasets: [{
+            label: "Requests",
+            data: requestTrend.map(x => x[1]),
+            fill: false
+        }]
+    }
+}
+);
+
+// Latency Trend
+new Chart(
+document.getElementById("latencyTrendChart"),
+{
+    type: "line",
+    data: {
+        labels: latencyTrend.map(x => x[0]),
+        datasets: [{
+            label: "Avg Latency",
+            data: latencyTrend.map(x => x[1]),
+            fill: false
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}

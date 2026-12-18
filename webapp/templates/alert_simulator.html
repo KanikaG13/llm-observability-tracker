@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Alert Simulator</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>High Cost Alert</h3>
+
+        <form action="/simulate/high-cost" method="post">
+            <button class="btn-red">
+                Create Alert
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Token Spike Alert</h3>
+
+        <form action="/simulate/token-spike" method="post">
+            <button class="btn-orange">
+                Create Alert
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Latency Alert</h3>
+
+        <form action="/simulate/latency" method="post">
+            <button class="btn-blue">
+                Create Alert
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

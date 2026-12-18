@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Trace Investigation</h1>
+
+<div class="card">
+
+    <h3>Request Metadata</h3>
+
+    <p><b>Call ID:</b> {{ trace[0] }}</p>
+
+    <p><b>User ID:</b> {{ trace[1] }}</p>
+
+    <p><b>Model:</b> {{ trace[2] }}</p>
+
+    <p><b>Feature:</b> {{ trace[3] }}</p>
+
+    <hr>
+
+    <h3>Token Usage</h3>
+
+    <p><b>Input Tokens:</b> {{ trace[4] }}</p>
+
+    <p><b>Output Tokens:</b> {{ trace[5] }}</p>
+
+    <hr>
+
+    <h3>Performance</h3>
+
+    <p><b>Cost:</b> ${{ trace[6] }}</p>
+
+    <p><b>Latency:</b> {{ trace[7] }} sec</p>
+
+    <p><b>Date:</b> {{ trace[8] }}</p>
+
+    <hr>
+
+    <h3>Risk Assessment</h3>
+
+{% if risks %}
+
+    {% for risk in risks %}
+        <span class="badge-red">
+            {{ risk }}
+        </span>
+    {% endfor %}
+
+{% else %}
+
+    <span class="badge-green">
+        NORMAL
+    </span>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Trace Explorer</h1>
+
+<div class="chart-card">
+
+    <h2>Recent LLM Calls</h2>
+
+    <table class="alert-table">
+
+        <tr>
+            <th>Call ID</th>
+            <th>User ID</th>
+            <th>Model</th>
+            <th>Total Tokens</th>
+            <th>Cost ($)</th>
+            <th>Latency (s)</th>
+            <th>Date</th>
+        </tr>
+
+        {% for row in traces %}
+        <tr>
+            <td>
+                <a href="/trace/{{ row[0] }}">
+                    {{ row[0] }}
+                </a>
+            </td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

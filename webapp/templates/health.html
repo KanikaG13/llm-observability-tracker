@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>System Health</h1>
+
+<div class="cards">
+
+<div class="card">
+    <p>Warehouse Status</p>
+    <div class="status green">
+        {{ health.warehouse }}
+    </div>
+</div>
+
+<div class="card">
+    <p>Pipeline Status</p>
+    <div class="status green">
+        {{ health.pipeline }}
+    </div>
+</div>
+
+<div class="card">
+    <p>Dashboard Status</p>
+    <div class="status green">
+        {{ health.api }}
+    </div>
+</div>
+
+<div class="card">
+    <p>Alert Engine Status</p>
+
+    {% if health.alerts == "Critical" %}
+    <div class="status red">
+        {{ health.alerts }}
+    </div>
+
+    {% elif health.alerts == "Warning" %}
+    <div class="status orange">
+        {{ health.alerts }}
+    </div>
+
+    {% else %}
+    <div class="status green">
+        {{ health.alerts }}
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="card">
+    <p>Data Freshness</p>
+
+    <div class="status green">
+        Fresh
+    </div>
+
+    <br>
+
+    <small>
+        {{ last_refresh }}
+    </small>
+
+</div>
+
+</div>
+
+{% endblock %}

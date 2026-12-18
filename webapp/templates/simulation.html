@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Simulation Analytics</h1>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+
+    <select id="modelFilter" onchange="filterModel()">
+
+        <option value="all">
+            All Models
+        </option>
+
+        <option value="0">
+            GPT-4
+        </option>
+
+        <option value="1">
+            Claude
+        </option>
+
+        <option value="2">
+            Gemini
+        </option>
+
+        <option value="3">
+            GPT-4o
+        </option>
+
+    </select>
+
+    <button onclick="exportCSV()">
+        Export CSV
+    </button>
+
+</div>
+
+<div class="kpi-grid">
+
+    <div class="kpi-card latency-card">
+
+        <h3>Avg Latency</h3>
+
+        <h1>{{ kpis[0] }} sec</h1>
+
+    </div>
+
+    <div class="kpi-card cost-card">
+
+        <h3>Avg Cost</h3>
+
+        <h1>${{ kpis[1] }}</h1>
+
+    </div>
+
+    <div class="kpi-card token-card">
+
+        <h3>Avg Tokens</h3>
+
+        <h1>{{ kpis[2] }}</h1>
+
+    </div>
+
+    <div class="kpi-card call-card">
+
+        <h3>Total Calls</h3>
+
+        <h1>{{ kpis[3] }}</h1>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Simulation Summary</h2>
+
+    <ul>
+
+        <li>
+            Selected Model:
+            <b>{{ summary.name }}</b>
+        </li>
+
+        <li>
+            Avg Latency:
+            <b>{{ summary.avg_latency }} sec</b>
+        </li>
+
+        <li>
+            Avg Cost:
+            <b>${{ summary.avg_cost }}</b>
+        </li>
+
+        <li>
+            Avg Tokens:
+            <b>{{ summary.avg_tokens }}</b>
+        </li>
+
+        <li>
+            Total Calls:
+            <b>{{ summary.total_calls }}</b>
+        </li>
+
+    </ul>
+
+</div>
+
+<br>
+
+<div class="card">
+    <h2>Latency Distribution</h2>
+    <canvas id="latencyChart"></canvas>
+</div>
+
+<br>
+
+<div class="card">
+    <h2>Cost Distribution</h2>
+    <canvas id="costChart"></canvas>
+</div>
+
+<br>
+
+<div class="card">
+    <h2>Token Distribution</h2>
+    <canvas id="tokenChart"></canvas>
+</div>
+
+<br>
+
+<div class="card">
+    <h2>Model Comparison (Avg Cost)</h2>
+    <canvas id="modelChart"></canvas>
+</div>
+
+<div class="card">
+
+    <h2>Daily Calls Trend</h2>
+
+    <canvas id="dailyCallsChart"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const LATENCY = JSON.parse('{{ latency_data | tojson | safe }}');
+const COST = JSON.parse('{{ cost_data | tojson | safe }}');
+const TOKEN = JSON.parse('{{ token_data | tojson | safe }}');
+const MODEL = JSON.parse('{{ model_data | tojson | safe }}');
+const DAILY = JSON.parse('{{ daily_calls | tojson | safe }}');
+
+new Chart(
+document.getElementById("latencyChart"),
+{
+    type:"bar",
+    data:{
+        labels:LATENCY.map(x=>x[0]),
+        datasets:[{
+            label:"Requests",
+            data:LATENCY.map(x=>x[1])
+        }]
+    }
+});
+
+new Chart(
+document.getElementById("costChart"),
+{
+    type:"bar",
+    data:{
+        labels:COST.map(x=>x[0]),
+        datasets:[{
+            label:"Requests",
+            data:COST.map(x=>x[1])
+        }]
+    }
+});
+
+new Chart(
+document.getElementById("tokenChart"),
+{
+    type:"line",
+    data:{
+        labels:TOKEN.map(x=>x[0]),
+        datasets:[{
+            label:"Requests",
+            data:TOKEN.map(x=>x[1])
+        }]
+    }
+});
+
+new Chart(
+document.getElementById("modelChart"),
+{
+    type:"bar",
+    data:{
+        labels:MODEL.map(x=>x[0]),
+        datasets:[{
+            label:"Avg Cost",
+            data:MODEL.map(x=>x[1])
+        }]
+    }
+});
+
+new Chart(
+    document.getElementById("dailyCallsChart"),
+    {
+        type:"line",
+
+        data:{
+            labels: DAILY.map(x=>x[0]),
+
+            datasets:[{
+                label:"Calls",
+                data: DAILY.map(x=>x[1])
+            }]
+        }
+    }
+);
+
+function filterModel(){
+
+    const model =
+    document.getElementById(
+        "modelFilter"
+    ).value;
+
+    if(model === "all"){
+
+        location.href =
+        "/simulation";
+
+    }
+
+    else{
+
+        location.href =
+        "/simulation?model_id=" +
+        model;
+
+    }
+
+}
+
+function exportCSV() {
+
+    window.location.href = "/simulation/export";
+
+}
+
+</script>
+
+{% endblock %}

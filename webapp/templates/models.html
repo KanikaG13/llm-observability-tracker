@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Model Analytics</h1>
+
+<!-- Model KPI Cards -->
+<!--
+<div class="cards">
+
+    <div class="card">
+        <p>GPT-4 Calls</p>
+        <h2>{{ gpt4_calls }}</h2>
+    </div>
+
+    <div class="card">
+        <p>GPT-4 Cost</p>
+        <h2>${{ gpt4_cost }}</h2>
+    </div>
+
+    <div class="card">
+        <p>GPT-4 Latency</p>
+        <h2>{{ gpt4_latency }}</h2>
+    </div>
+
+    <div class="card">
+        <p>GPT-4 Tokens</p>
+        <h2>{{ gpt4_tokens }}</h2>
+    </div>
+
+</div>
+
+<br>
+
+<div class="cards">
+
+    <div class="card">
+        <p>Claude Calls</p>
+        <h2>{{ claude_calls }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Claude Cost</p>
+        <h2>${{ claude_cost }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Claude Latency</p>
+        <h2>{{ claude_latency }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Claude Tokens</p>
+        <h2>{{ claude_tokens }}</h2>
+    </div>
+
+</div>
+
+<br>
+
+<div class="cards">
+
+    <div class="card">
+        <p>Gemini Calls</p>
+        <h2>{{ gemini_calls }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Gemini Cost</p>
+        <h2>${{ gemini_cost }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Gemini Latency</p>
+        <h2>{{ gemini_latency }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Gemini Tokens</p>
+        <h2>{{ gemini_tokens }}</h2>
+    </div>
+
+</div> -->
+
+<!-- Charts -->
+
+<div class="chart-card">
+    <h2>Cost By Model</h2>
+    <canvas id="modelCostChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Usage By Model</h2>
+    <canvas id="modelUsageChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Latency By Model</h2>
+    <canvas id="modelLatencyChart"></canvas>
+</div>
+
+<script id="model-data" type="application/json">
+{
+    "modelCost": {{ model_cost | default([]) | tojson }},
+    "modelUsage": {{ model_usage | default([]) | tojson }},
+    "modelLatency": {{ model_latency | default([]) | tojson }}
+}
+</script>
+
+<script>
+
+const DATA = JSON.parse(
+    document.getElementById("model-data").textContent
+);
+
+const modelCost = DATA.modelCost;
+const modelUsage = DATA.modelUsage;
+const modelLatency = DATA.modelLatency;
+
+// Cost By Model
+
+new Chart(
+document.getElementById("modelCostChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:modelCost.map(x => x[0]),
+
+        datasets:[{
+            label:"Cost By Model",
+            data:modelCost.map(x => x[1])
+        }]
+    }
+}
+);
+
+// Usage By Model
+
+new Chart(
+document.getElementById("modelUsageChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:modelUsage.map(x => x[0]),
+
+        datasets:[{
+            label:"Usage By Model",
+            data:modelUsage.map(x => x[1])
+        }]
+    }
+}
+);
+
+// Latency By Model
+
+new Chart(
+document.getElementById("modelLatencyChart"),
+{
+    type:"bar",
+
+    data:{
+        labels:modelLatency.map(x => x[0]),
+
+        datasets:[{
+            label:"Latency By Model",
+            data:modelLatency.map(x => x[1])
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}

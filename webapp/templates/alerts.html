@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Alert Monitoring</h1>
+
+<label for="AlertTypeFilter">Filter by Alert Type:</label>
+
+<select id="AlertTypeFilter">
+    <option value="All">All</option>
+    <option value="HIGH_COST">HIGH_COST</option>
+    <option value="TOKEN_SPIKE">TOKEN_SPIKE</option>
+</select>
+
+<br><br>
+
+<table class="alert-table">
+
+    <tr>
+        <th>Alert Type</th>
+        <th>Severity</th>
+        <th>Time</th>
+        <th>Message</th>
+    </tr>
+
+    {% for row in alert_rows %}
+    <tr class="alert-row" data-alert-type="{{ row[0] }}">
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<script>
+
+document
+.getElementById("AlertTypeFilter")
+.addEventListener("change", function () {
+
+    const selected = this.value;
+
+    document
+    .querySelectorAll(".alert-row")
+    .forEach(row => {
+
+        const alertType = row.dataset.alertType;
+
+        const matches =
+            selected === "All" ||
+            alertType === selected ||
+            alertType === selected + "_ALERT";
+
+        row.style.display = matches ? "" : "none";
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

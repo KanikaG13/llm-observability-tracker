@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Cost Analytics</h1>
+
+<div class="chart-card">
+    <h2>Daily Spend</h2>
+    <canvas id="dailySpendChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Cost By User</h2>
+    <canvas id="costByUserChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Cost By Model</h2>
+    <canvas id="costByModelChart"></canvas>
+</div>
+
+<div class="chart-card">
+    <h2>Cost By Feature</h2>
+    <canvas id="costByFeatureChart"></canvas>
+</div>
+
+<script id="cost-data" type="application/json">
+{
+    "dailySpend": {{ daily_spend | tojson }},
+    "costByUser": {{ cost_by_user | tojson }},
+    "costByModel": {{ cost_by_model | tojson }},
+    "costByFeature": {{ cost_by_feature | tojson }}
+}
+</script>
+
+<script>
+
+const COST_DATA = JSON.parse(
+    document.getElementById("cost-data").textContent
+);
+
+new Chart(
+document.getElementById("dailySpendChart"),
+{
+    type:"line",
+    data:{
+        labels:COST_DATA.dailySpend.map(x => x[0]),
+        datasets:[{
+            label:"Daily Spend",
+            data:COST_DATA.dailySpend.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("costByUserChart"),
+{
+    type:"bar",
+    data:{
+        labels:COST_DATA.costByUser.map(x => x[0]),
+        datasets:[{
+            label:"Cost By User",
+            data:COST_DATA.costByUser.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("costByModelChart"),
+{
+    type:"bar",
+    data:{
+        labels:COST_DATA.costByModel.map(x => x[0]),
+        datasets:[{
+            label:"Cost By Model",
+            data:COST_DATA.costByModel.map(x => x[1])
+        }]
+    }
+}
+);
+
+new Chart(
+document.getElementById("costByFeatureChart"),
+{
+    type:"pie",
+    data:{
+        labels:COST_DATA.costByFeature.map(x => x[0]),
+        datasets:[{
+            data:COST_DATA.costByFeature.map(x => x[1])
+        }]
+    }
+}
+);
+
+</script>
+
+{% endblock %}
