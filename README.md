@@ -135,33 +135,45 @@ The platform provides interactive dashboards for monitoring LLM usage, token con
 
 ![Executive Overview](docs/screenshots/overview.png)
 
-### Trace and User Analytics
+### Trace Explorer
 
-| Trace Explorer | User Analytics |
-|---|---|
-| ![Trace Explorer](docs/screenshots/traces.png) | ![User Analytics](docs/screenshots/users.png) |
+![Trace Explorer](docs/screenshots/traces.png)
 
-### Model and Cost Analytics
+### User Analytics
 
-| Model Analytics | Cost Analytics |
-|---|---|
-| ![Model Analytics](docs/screenshots/models.png) | ![Cost Analytics](docs/screenshots/costs.png) |
+![User Analytics](docs/screenshots/users.png)
 
-### Token and Operational Monitoring
+### Model Analytics
 
-| Token Analytics | Alert Monitoring |
-|---|---|
-| ![Token Analytics](docs/screenshots/tokens.png) | ![Alert Monitoring](docs/screenshots/alerts.png) |
+![Model Analytics](docs/screenshots/models.png)
 
-| Pipeline Health | User Risk Analysis |
-|---|---|
-| ![Pipeline Health](docs/screenshots/health.png) | ![User Risk](docs/screenshots/user_risk.png) |
+### Cost Analytics
 
-### Interactive Simulation
+![Cost Analytics](docs/screenshots/costs.png)
 
-| Alert Simulator | Simulation Analytics |
-|---|---|
-| ![Alert Simulator](docs/screenshots/alert_simulator.png) | ![Simulation Analytics](docs/screenshots/simulation.png) |
+### Token Analytics
+
+![Token Analytics](docs/screenshots/tokens.png)
+
+### Alert Monitoring
+
+![Alert Monitoring](docs/screenshots/alerts.png)
+
+### Pipeline Health
+
+![Pipeline Health](docs/screenshots/health.png)
+
+### User Risk Analysis
+
+![User Risk Analysis](docs/screenshots/user_risk.png)
+
+### Alert Simulator
+
+![Alert Simulator](docs/screenshots/alert_simulator.png)
+
+### Simulation Analytics
+
+![Simulation Analytics](docs/screenshots/simulation.png)
 
 ## Project Structure
 
@@ -322,9 +334,11 @@ The DAG is configured for a local environment where the Airflow task worker can 
 
 ## Power BI Report
 
-The repository includes the Power BI dashboard report:
+The repository includes an interactive Power BI dashboard for LLM observability and token analytics.
 
-[Open the Power BI report file](1.pbix)
+[Open the Power BI Dashboard](1.pbix)
+
+Download the `.pbix` file and open it using Microsoft Power BI Desktop.
 
 ## Future Enhancements
 
